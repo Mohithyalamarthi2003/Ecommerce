@@ -66,6 +66,7 @@ builder.Services
     };
 });
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddMemoryCache();
 
 builder.Services.AddSwaggerGen(options =>
 {

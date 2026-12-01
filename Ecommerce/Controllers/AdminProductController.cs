@@ -1,23 +1,28 @@
 ﻿using Ecommerce.Data;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore; 
+using Ecommerce.Dtos;
 using Ecommerce.Models;
-using Microsoft.Identity.Client;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Identity.Client;
 
 namespace Ecommerce.Controllers
 {
     public class AdminProductController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IMemoryCache _cache;
         private readonly IWebHostEnvironment _env;
 
-        public AdminProductController(ApplicationDbContext context, IWebHostEnvironment env)
+        public AdminProductController(ApplicationDbContext context, IMemoryCache cache, IWebHostEnvironment env)
         {
             _context = context;
+            _cache = cache;
             _env = env;
         }
+            
         [Authorize(Roles ="Admin")]
         [HttpGet]
 
@@ -84,6 +89,13 @@ namespace Ecommerce.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
+            string cachekey = $"Product_{id}";
+
+            if (_cache.TryGetValue(cachekey, out Product ? cachedproduct))
+            {
+                return View(cachedproduct);
+            }
+
             if (id == null)
             {
                 return NotFound();
@@ -96,6 +108,8 @@ namespace Ecommerce.Controllers
                 return NotFound();
             }
 
+            var options = new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromMinutes(30));
+            _cache.Set(cachekey, product, options);
             return View(product);
         }
 

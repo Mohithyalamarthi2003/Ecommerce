@@ -1,16 +1,19 @@
 ﻿using Ecommerce.Data;
 using Ecommerce.Dtos;
 using Ecommerce.Services.Interface;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace Ecommerce.Services.Implementation
 {
     public class ProductEdit : IProductEdit
     {
         private readonly ApplicationDbContext _context;
+        private readonly IMemoryCache _cache;
 
-        public ProductEdit(ApplicationDbContext context)
+        public ProductEdit(ApplicationDbContext context, IMemoryCache cache)
         {
             _context = context;
+            _cache = cache;
         }
 
         public async Task<ProductUpdateDto>EditProduct(int id, ProductUpdateDto dto)
