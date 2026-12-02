@@ -18,11 +18,17 @@ namespace Ecommerce.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-            builder.Entity<Product>().
-                HasIndex(n => n.Name).IsUnique();
+
+            builder.Entity<Product>()
+                .HasIndex(p => p.Name)
+                .IsUnique();
+
+            builder.Entity<Product>()
+                .Property(p => p.Price)
+                .HasPrecision(18, 2);
         }
 
-      public DbSet <Product> Products { get; set; }
+        public DbSet <Product> Products { get; set; }
       public DbSet <CartItem>CartItems { get; set; }
       public DbSet <Complaint>Complaints { get; set; }
     }
