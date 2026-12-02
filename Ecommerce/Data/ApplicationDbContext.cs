@@ -15,6 +15,13 @@ namespace Ecommerce.Data
 
         }
 
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+            builder.Entity<Product>().
+                HasIndex(n => n.Name).IsUnique();
+        }
+
       public DbSet <Product> Products { get; set; }
       public DbSet <CartItem>CartItems { get; set; }
       public DbSet <Complaint>Complaints { get; set; }

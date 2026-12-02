@@ -1,5 +1,27 @@
 ﻿@model IEnumerable<Product>
 
+    <div class="container my-4">
+    <form asp-action="Search" asp-controller="AdminProduct" method="get">
+        <div class="input-group">
+
+            <span class="input-group-text bg-light">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text"
+                   name="query"
+                   value="@Context.Request.Query["query"]"
+                   class="form-control"
+                   placeholder="Search Products..." />
+
+            <button type="submit" class="btn btn-warning">
+                Search
+            </button>
+
+        </div>
+    </form>
+</div>
+
 @if (TempData["Error"] != null)
 {
     <div class="alert alert-danger alert-dismissible fade show" role="alert">

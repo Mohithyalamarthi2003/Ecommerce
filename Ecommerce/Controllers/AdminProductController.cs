@@ -209,6 +209,26 @@ namespace Ecommerce.Controllers
             var complaints = await _context.Complaints.ToListAsync();
             return View(complaints);
         }
+
+        //product search functionality implementation 
+
+        [HttpGet]
+
+        public async Task<IActionResult> Search(string query)
+        {
+            if(query=="")
+            {
+                return RedirectToAction("Index");
+            }
+            ViewBag.Query = query;
+            var products = await _context.Products.Where(p => p.Name.Contains(query)).ToListAsync();
+
+            if(products == null)
+            {
+                return NotFound();
+            }
+            return View("Index", products); 
+        }
     }
     }
 

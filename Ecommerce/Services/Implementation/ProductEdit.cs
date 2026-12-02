@@ -1,6 +1,7 @@
 ﻿using Ecommerce.Data;
 using Ecommerce.Dtos;
 using Ecommerce.Services.Interface;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace Ecommerce.Services.Implementation
@@ -18,6 +19,7 @@ namespace Ecommerce.Services.Implementation
 
         public async Task<ProductUpdateDto>EditProduct(int id, ProductUpdateDto dto)
         {
+            
             var product = await _context.Products.FindAsync(id);
 
             if (product == null)

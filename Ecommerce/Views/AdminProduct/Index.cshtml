@@ -1,6 +1,28 @@
 ﻿@model IEnumerable<Product>
 
-<div class="container">
+<div class="container my-4">
+    <form asp-action="Search" method="get">
+        <div class="input-group">
+
+            <span class="input-group-text bg-light">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text"
+                   name="query"
+                   value="@Context.Request.Query["query"]"
+                   class="form-control"
+                   placeholder="Search Products..." />
+
+            <button type="submit" class="btn btn-warning">
+                Search
+            </button>
+
+        </div>
+    </form>
+</div>
+
+<div class="container mt-5">
     <div class="row">
 
         @foreach (var item in Model)
